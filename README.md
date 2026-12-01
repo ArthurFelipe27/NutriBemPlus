@@ -1,132 +1,236 @@
 # 🏥 NutriBem+ – Gestão de Dietas e Etiquetas Hospitalares
 
-![GitHub repo size](https://img.shields.io/github/repo-size/ArthurFelipe27/NutriBemPlus?style=for-the-badge)
-![GitHub language count](https://img.shields.io/github/languages/count/ArthurFelipe27/NutriBemPlus?style=for-the-badge)
-![GitHub last commit](https://img.shields.io/github/last-commit/ArthurFelipe27/NutriBemPlus?style=for-the-badge)
-![License](https://img.shields.io/github/license/ArthurFelipe27/NutriBemPlus?style=for-the-badge)
-
-> **NutriBem+** é um sistema desktop moderno integrado com tecnologias web, focado em otimizar o fluxo de trabalho de nutricionistas no ambiente hospitalar. Desenvolvido com **Python e Pandas** no processamento de dados e **HTML, CSS e JavaScript** na interface, o software automatiza a gestão de planilhas, gera painéis analíticos em tempo real e emite etiquetas em PDF prontas para impressão.
+> **NutriBem+** é um sistema desktop moderno integrado com tecnologias web, focado em otimizar o fluxo de trabalho de nutricionistas no ambiente hospitalar. Desenvolvido com **Python e Pandas** no processamento de dados e **HTML, CSS e JavaScript** na interface, o software automatiza a gestão de planilhas, gera painéis analíticos em tempo real e emite etiquetas de dieta e relatórios em PDF prontos para impressão.
+> 
+> 
 
 ---
 
 ## ✨ Funcionalidades Principais
 
-O sistema foi arquitetado para lidar com múltiplos setores de um hospital (Enfermarias, UTI, UPA) e atua em três frentes principais:
+* 🎭 **Interface Minimalista e Responsiva**
+Interface desktop nativa com alternância entre **Modo Escuro e Modo Claro** (com preferência salva em `localStorage`), organização por setores e editor de dados, além de busca em tempo real por paciente ou leito.
 
-* 📊 **Dashboard Analítico** Visualização em tempo real da distribuição de dietas através de gráficos inteligentes, com categorização automática e higienização de dados (*Data Cleansing*).
 
-* 🖨️ **Fila de Impressão e Relatórios** Geração automatizada de etiquetas de dieta em matriz (PDF) e emissão de relatórios de ocupação ou "Mapas Gerais" (Auditoria) separados por alas hospitalares.
+* 📊 **Dashboard Analítico**
+Visualização dinâmica da distribuição de dietas com gráficos de rosca (*Doughnut*) via `Chart.js`, higienização de textos (*Data Cleansing*) e agrupamento inteligente com regra *Top 6 + Outras*.
 
-* 📝 **Gestor de Dados Integrado** Interface estilo *spreadsheet* dentro do próprio aplicativo para edição rápida do banco de dados (Excel) com sugestões de preenchimento para padronizar prescrições.
+
+* 🖨️ **Fila de Impressão e Relatórios em PDF**
+* Adicione pacientes individualmente ou todos os do setor atual na fila de impressão, com remoção item a item ou limpeza total.
+
+
+* Geração automatizada de **etiquetas de dieta em matriz** (PDF em A4 com logotipo, data, enfermaria, leito, dieta e observações).
+
+
+* Emissão de **Relatório de Ocupados** e **Mapa Geral (Auditoria)** para Enfermarias (com células mescladas por ala), UTI e UPA.
+
+
+
+
+* 📝 **Gestor de Dados Integrado**
+Edição em tempo real da base de dados (`pacientes.xlsx`) direto na interface, com sugestões de preenchimento (`datalist`), adição e remoção de linhas e salvamento com confirmação via notificações (`Toastify-JS`).
+
+
 
 ---
 
 ## 🛡️ Segurança e Prevenção de Erros Clínicos
 
-* **Higienização de Dados:** O sistema normaliza os textos de dietas digitadas, removendo acentos e variações textuais para garantir um agrupamento analítico preciso.
-* **Sistema de Alertas Visuais:** Algoritmo que lê o campo de "Observações" e destaca pacientes com termos críticos (ex: *alergia*, *broncoaspiração*, *restrição severa*), prevenindo erros médicos.
-* **Backups Automáticos:** Antes de qualquer alteração na base de dados, o backend cria um snapshot temporal (`.backups/`) para evitar perda acidental de informações.
+* **Higienização de Dados:** Normalização de strings e remoção de acentos para categorizar prescrições sem quebrar o gráfico analítico.
 
----
 
-## 📊 Dashboard Analítico
+* **Sistema de Alertas Visuais:** Detecção automática de termos críticos no campo de observações (como *alergia*, *broncoaspiração*, *risco*, *restrição severa*, *choque anafilático* e *intolerância*), destacando o registro visualmente.
 
-* Visão geral do setor selecionado (Enfermarias, UTI ou UPA)
-* Gráficos dinâmicos de distribuição de dietas (Chart.js)
-* Fila de impressão interativa com adição/remoção de pacientes
-* Geração de PDFs de Etiquetas e Relatórios de Ocupação
 
----
+* **Backups Automáticos e Logs:** Criação de snapshots na pasta `.backups/` antes de sobrescrever a planilha e registro de exceções em `log_erros.txt` via `logger.py`.
 
-## 📝 Gestor de Dados (Editor)
 
-* Leitura e escrita bidirecional em planilhas Excel (Pandas/OpenPyXL)
-* Inserção padronizada de dados com `datalist` embutido
-* Destaque em tempo real para leitos com alertas clínicos críticos
-* Interface de exclusão e adição de novas linhas sem a necessidade de abrir o Microsoft Excel
 
 ---
 
 ## 💻 Pré-requisitos
 
-Antes de executar o projeto, certifique-se de ter:
+Antes de iniciar, certifique-se de ter:
 
 * 🐍 **Python 3.8 ou superior**
+
+
 * 📦 **Pip** (Gerenciador de pacotes do Python)
-* 💻 Sistema operacional **Windows, Linux ou macOS** (Windows recomendado para abertura nativa de PDFs)
+
+
+* 💻 Sistema operacional **Windows, Linux ou macOS** (Windows recomendado para abertura nativa de PDFs com `os.startfile`)
+
+
 
 ---
 
 ## 🚀 Tecnologias Utilizadas
 
-### ⚙️ Backend (Python)
+### 🧩 Backend
 
-* 🐍 **Python** — Core da aplicação
-* 🌐 **pywebview** — Renderização do frontend web como um aplicativo Desktop
-* 🐼 **Pandas & openpyxl** — Processamento de dados e motor ETL (Excel)
-* 📄 **ReportLab** — Criação programática de arquivos PDF vetoriais
+* 🐍 **Python** — Core da aplicação e ponte de controle (`ApiController`)
 
-### 🖥️ Frontend (Web)
 
-* 🧱 **HTML5 & CSS3** — Interface responsiva com suporte a Dark/Light Mode
-* ⚡ **JavaScript (ES6+)** — Lógica de interface, higienização e integração com a API Python
-* 📊 **Chart.js** — Renderização de gráficos de rosca (*Doughnut*)
-* 🔔 **Toastify-JS** — Notificações dinâmicas estilo *toast*
+* 🪟 **PyWebView** — Renderização da interface web em janela desktop e comunicação JS ↔ Python
+
+
+* 🐼 **Pandas & OpenPyXL** — Leitura, escrita e processamento de planilhas `.xlsx`
+
+
+* 📄 **ReportLab** — Geração programática de etiquetas e relatórios em PDF
+
+
+
+### 🎨 Frontend
+
+* 🧱 **HTML5 & CSS3** (Variáveis nativas para Dark/Light Mode)
+
+
+* ⚡ **JavaScript (Vanilla)** — Controle de estado, filtros, fila de impressão e integração com `pywebview.api`
+
+
+* 📊 **Chart.js** — Renderização do gráfico de distribuição de dietas
+
+
+* 🔔 **Toastify-JS** — Notificações visuais de feedback
+
+
 
 ---
 
-## ⚙️ Como Executar o Projeto
+## 📁 Estrutura do Projeto
 
-### 1️⃣ Clone o repositório
+```text
+NutriBemPlus/
+├── __pycache__/          # Cache de bytecode compilado do Python
+├── .backups/             # Snapshots automáticos da base de dados (gerado em execução)
+├── web/
+│   └── index.html        # Interface unificada (HTML, CSS e JS)
+├── .gitignore            # Regras de arquivos ignorados pelo Git
+├── excel_service.py      # Camada de serviço para leitura, higienização, backup e escrita do Excel
+├── favicon.ico           # Ícone da aplicação
+├── logger.py             # Utilitário de registro de erros em arquivo de log
+├── logo.png              # Logotipo utilizado nos PDFs de etiquetas e relatórios
+├── main.py               # Ponto de entrada, janela PyWebView e controller da API
+├── pacientes.xlsx        # Base de dados em planilha Excel (gerado/atualizado pela aplicação)
+├── pdf_service.py        # Geração de etiquetas em matriz e relatórios em PDF via ReportLab
+├── README.md             # Documentação do projeto
+└── requirements.txt      # Dependências Python do projeto
 
-``git clone`` [https://github.com/ArthurFelipe27/NutriBemPlus.git](https://github.com/ArthurFelipe27/NutriBemPlus.git)  
-``cd NutriBemPlus``  
+```
+
+---
+
+## ⚙️ Como Usar
+
+1️⃣ **Escolha o Setor**
+
+Navegue pelo menu lateral entre **Enfermarias**, **UTI - HRMSS** e **UPA (Urgência)** para visualizar os pacientes e a distribuição de dietas.
+
+2️⃣ **Pesquise e Monte a Fila**
+
+Utilize a barra de busca por paciente ou leito e clique nos cards (ou em **Todos**) para adicionar etiquetas à **Fila de Impressão**.
+
+3️⃣ **Edite Dados no Gestor**
+
+Acesse **Gestor de Dados** para adicionar, alterar ou remover registros por setor e clique em **GUARDAR ALTERAÇÕES** para persistir no Excel.
+
+4️⃣ **Exporte Etiquetas e Relatórios**
+
+Clique em **IMPRIMIR**, **Relatório de Ocupados** ou **Mapa Geral (Auditoria)**, escolha o local de salvamento do PDF e visualize o documento gerado.
+
+---
+
+## ⚙️ Instalação e Execução (Desenvolvimento)
+
+### 1️⃣ Pré-requisitos
+
+* Python 3.8+
+* `pip` atualizado
+
+### 2️⃣ Clone o repositório
+
+```bash
+git clone https://github.com/ArthurFelipe27/NutriBemPlus.git
+cd NutriBemPlus
+
+```
 
 
 
-### 2️⃣ Instale as dependências
-No terminal, execute o comando para instalar as bibliotecas necessárias:
+### 3️⃣ Instale as dependências
 
-Bash
-``pip install -r requirements.txt``
+```bash
+pip install -r requirements.txt
 
-### 3️⃣ Execute a Aplicação
-Inicie o controlador principal:
-``python main.py``
-A interface desktop abrirá automaticamente. A base de dados (pacientes.xlsx) e a pasta oculta de backups (.backups/) serão geradas de forma autônoma pelo sistema.
+```
 
-### 📂 Estrutura de Pastas
 
-nutribemplus/  
-├── .backups/              # Snapshots de segurança do Excel (gerado via código)  
-├── web/  
-│   └── index.html         # Frontend unificado (HTML, CSS, JS, Chart.js, Toastify)  
-├── main.py                # Controller principal da API (Comunicação JS -> Python)  
-├── excel_service.py       # Camada de serviço responsável pelo motor do Pandas e Backups  
-├── pdf_service.py         # Camada de serviço dedicada ao motor do ReportLab (PDFs)  
-├── logger.py              # Utilitário de registro de logs de erro  
-├── pacientes.xlsx         # Banco de dados simulado (gerado via código)  
-├── requirements.txt       # Dependências do Python  
-└── README.md              # Documentação oficial  
 
-### 📸 Demonstração
-Dashboard Analítico e Alertas Clínicos
-<img width="1920" height="1080" alt="Dashboard NutriBem" src="https://github.com/user-attachments/assets/c6406c0b-2ce2-4d91-b178-d4dff5e28bbb" />
+### 4️⃣ Execute a aplicação
 
-Gestor de Dados (Edição em Tempo Real)
-<img width="1920" height="1080" alt="Editor de Planilha" src="https://github.com/user-attachments/assets/f59a7a4a-e192-46c5-8236-269bf80ce35e" />
+```bash
+python main.py
 
-### 📌 Status do Projeto
-Projeto finalizado e refatorado, aplicando conceitos sólidos de Engenharia de Software como Separation of Concerns (SoC), Data Cleansing e Resiliência de Dados.
+```
 
-### 🧑‍💻 Autor
 
-Arthur Felipe da Silva Matos    
-🔗 LinkedIn: https://www.linkedin.com/in/arthurfelipedasilvamatos  
 
-🌐 GitHub: https://github.com/ArthurFelipe27
+---
 
-### 📝 Licença
-Este projeto está licenciado sob a Licença MIT.  
+## 📸 Demonstração
 
-Consulte o arquivo LICENSE para mais detalhes.  
+### Dashboard Analítico e Alertas Clínicos
+
+### Gestor de Dados (Edição em Tempo Real)
+
+---
+
+## 🤝 Contribuição
+
+Contribuições são bem-vindas!
+
+1. Faça um **Fork** do projeto
+2. Crie uma branch para sua feature
+
+```bash
+git checkout -b feature/MinhaFeature
+
+```
+
+3. Faça o commit
+
+```bash
+git commit -m "feat: adiciona MinhaFeature"
+
+```
+
+4. Faça o push
+
+```bash
+git push origin feature/MinhaFeature
+
+```
+
+5. Abra um **Pull Request**
+
+---
+
+## 🧑‍💻 Autor
+
+**Arthur Felipe**
+
+🔗 LinkedIn: [https://www.linkedin.com/in/arthurfelipedasilvamatos](https://www.linkedin.com/in/arthurfelipedasilvamatos)
+
+🌐 GitHub: [https://github.com/ArthurFelipe27](https://github.com/ArthurFelipe27)
+
+---
+
+## 📝 Licença
+
+Este projeto está licenciado sob a **Licença MIT**. Consulte o arquivo `LICENSE` para mais detalhes.
+
+---
+
+> *"A simplicidade é o último grau de sofisticação."* — **Leonardo da Vinci**
